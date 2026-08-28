@@ -1,28 +1,33 @@
 ﻿namespace TwitterClone.Domain.Entities
 {
-    public class Notification
-    {
-        private Guid _id;
-        private string _notificationContent;
-        private DateTime _notificationAt;
-        public Notification(string _notificationContent) { 
-            _id = Guid.NewGuid();
-            this._notificationContent = _notificationContent;
-            this._notificationAt = DateTime.Now;
-        }
-        public Guid Id {
-            get { return _id; }
+    public class Notification : BaseEntity {
+
+        private string _type;
+        private string _message;
+        private bool _isRead;
+
+        public Notification(string notificationType) : base (Guid.NewGuid()){ 
+           _type = notificationType;
         }
 
-        public DateTime NotificationAt {
-            get { return _notificationAt; }
-            set { _notificationAt = value; }
+        public string Type {
+            get { return _type; }
+            set { _type = value; }
         }
 
-        public string NotificationContent
+        public bool IsRead {
+            get { return _isRead; }
+            set { _isRead = value; }
+        }
+        
+        protected string Message {
+            get { return _message; }
+            set {_message = value; }
+        }
+
+        public override string DescribeRecord()
         {
-            get { return _notificationContent; }
-            set { _notificationContent = value; }
+            return $"Notification Class: Notification Type: {Type}, Message: {Message}, IsRead: {IsRead}";
         }
     }
 }
