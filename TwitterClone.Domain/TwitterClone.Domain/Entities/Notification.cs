@@ -1,13 +1,19 @@
 ﻿namespace TwitterClone.Domain.Entities
 {
-    public class Notification : BaseEntity {
+    public abstract class Notification : BaseEntity {
 
+        private Guid _userId;
         private string _type;
         private string _message;
         private bool _isRead;
 
-        public Notification(string notificationType) : base (Guid.NewGuid()){ 
-           _type = notificationType;
+        public Notification(string notificationType) : base(Guid.NewGuid()) {
+            Type = notificationType;
+        }
+
+        public Guid UserId {
+            get { return _userId; }
+            set { _userId = value; }
         }
 
         public string Type {
@@ -19,15 +25,16 @@
             get { return _isRead; }
             set { _isRead = value; }
         }
-        
+
         protected string Message {
             get { return _message; }
-            set {_message = value; }
+            set { _message = value; }
         }
 
-        public override string DescribeRecord()
-        {
+        public override string DescribeRecord() {
             return $"Notification Class: Notification Type: {Type}, Message: {Message}, IsRead: {IsRead}";
         }
+
+        public abstract string GetMessage();
     }
 }

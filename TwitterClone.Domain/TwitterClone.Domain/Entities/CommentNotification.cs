@@ -14,5 +14,9 @@ namespace TwitterClone.Domain.Entities
         public void AddMessage(string message) {
             Message = message;
         }
+
+        public override string GetMessage() {
+            return $"user With ID {CommentUserId} commented at your post.";
+        }
     }
 }

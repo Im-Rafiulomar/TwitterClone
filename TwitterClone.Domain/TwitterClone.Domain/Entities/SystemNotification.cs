@@ -1,13 +1,14 @@
 ﻿namespace TwitterClone.Domain.Entities {
     public class SystemNotification : Notification {
-        SystemNotification(Guid _systemId) : base("Notification") {
-            SystemId = _systemId;
-        }
-
-        public Guid SystemId {  get; set; }
+        public SystemNotification() : base("Notification") {}
 
         public void AddMessage(string message) {
             Message = message;
+        }
+
+        public override string GetMessage()
+        {
+            return $"System is send notification";
         }
     }
 }

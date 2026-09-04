@@ -15,5 +15,10 @@
             var baseRecord = base.DescribeRecord();
             return $"{baseRecord}, Notification Type: {Type}, Message: {Message}, IsRead: {IsRead}, LikeByUser: {LikeUserId}";
         }
+
+        public override string GetMessage()
+        {
+            return $"user With ID {LikeUserId} liked your post.";
+        }
     }
 }
