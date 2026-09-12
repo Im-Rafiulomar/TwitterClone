@@ -16,5 +16,9 @@
         public virtual string DescribeRecord() {
             return $"Base Entity, Id: {Id}, CreatedAt: {CreatedAt}, ModifiedAt: {ModifiedAt}, CreatedBy: {CreatedBy}, ModifiedBy: {ModifiedBy}";
         }
+
+        public bool CanbeLiked() {
+            return false;
+        }
     }
 }
