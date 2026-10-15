@@ -1,30 +1,36 @@
 ﻿namespace TwitterClone.Domain.Entities {
-    public class Tweet {
-        private Guid _id; // Class unique id
-        private Guid _authorId;
-        private string _content;
-        private DateTime _tweetAt;
+    public class Tweet : BaseEntity, ILikeable {
 
-        public Tweet(Guid _authorId, string _content) { 
-            _id = Guid.NewGuid();
-            this._authorId = _authorId;
-            this._content = _content;
-            this._tweetAt = DateTime.Now;
+        private Guid _userId;
+        private string _content;
+
+        public static int MaxContentLength = 200;
+
+        public Tweet(string content): base(Guid.NewGuid()) {
+            _content = content;
         }
-        public Guid Id {
-            get { return _id; }
+
+        public Tweet(Guid userId, string content) : base(Guid.NewGuid()) { 
+            _userId = userId;
+            _content = content;
         }
-        public DateTime TweetAt
-        {
-            get { return _tweetAt; }
-        }
-        public Guid AuthorId { 
-            get { return _authorId; }
-        }
+
         public string Content {
             get { return _content; }
             set { _content = value; }
         }
 
+        public void AddContent(string content) {
+            _content = content;
+        }
+
+        public void AddContent(Guid userId, string content) {
+            _userId = userId;
+            _content = content;
+        }
+
+        public bool CanbeLiked() {
+            return true;
+        }
     }
 }

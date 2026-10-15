@@ -1,35 +1,20 @@
 ﻿namespace TwitterClone.Domain.Entities
 {
-    public class Follow
-    {
-        private Guid _id; // // Class unique id
+    public class Follow: BaseEntity {
+        
         private Guid _userId;
         private Guid _followerId;
-        private DateTime _followAt;
-        public Follow(Guid _userId, Guid _followerId) {
-            _id = Guid.NewGuid();
+
+        public Follow(Guid _userId, Guid _followerId) : base(new Guid()) {
             this._userId = _userId;
             this._followerId = _followerId;
-            this._followAt = DateTime.Now;
         }
 
-        public Guid Id
-        {
-            get { return _id; }
-        }
-
-        public DateTime FollowAt {
-            get { return _followAt; }
-            set { _followAt = value; }
-        }
-
-        public Guid UserId
-        {
+        public Guid UserId {
             get { return _userId; }
         }
 
-        public Guid FollowerId
-        {
+        public Guid FollowerId {
             get { return _followerId; }
         }
     }
